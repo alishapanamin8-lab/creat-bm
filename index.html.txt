@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALI ZAIN - Meta Bypass Engine V.10</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --primary: #00ff88;
+            --secondary: #00b8ff;
+            --text: #e0e0e0;
+            --border: #333;
+            --success: #00ff88;
+            --warning: #ffcc00;
+            --error: #ff4444;
+        }
+
+        body {
+            font-family: 'Courier New', Consolas, monospace;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .platform-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .platform-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: #888;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        .platform-btn.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px;
+            font-family: inherit;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px var(--primary);
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #00b8ff, #00ff88);
+            border: none;
+            color: #000;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .action-btn:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .console-output {
+            margin-top: 30px;
+            background: #000;
+            border: 1px solid var(--border);
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            border-bottom: 1px solid #111;
+            padding-bottom: 2px;
+        }
+
+        .log-time { color: #666; margin-left: 8px; }
+        .log-info { color: var(--text); }
+        .log-success { color: var(--success); font-weight: bold; }
+        .log-warn { color: var(--warning); }
+        .log-error { color: var(--error); }
+
+        .status-bar {
+            margin-top: 20px;
+            padding: 15px;
+            background: #111;
+            border: 1px solid var(--primary);
+            text-align: center;
+            display: none;
+            border-radius: 4px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ALI ZAIN</h1>
+        <h2>نظام تجاوز القيود المتقدم (Meta Bypass Engine)</h2>
+    </header>
+
+    <div class="platform-selector">
+        <button class="platform-btn active" onclick="setPlatform('fb')">Facebook Ads</button>
+        <button class="platform-btn" onclick="setPlatform('ig')">Instagram Pro</button>
+    </div>
+
+    <div class="stats">
+        <span>نسخة المحرك: V.10.2 (Uncensored)</span>
+        <span>حالة الاتصال: <span id="connStatus" style="color:var(--success)">ONLINE</span></span>
+    </div>
+
+    <div class="input-group">
+        <label for="cookies">سلسلة الكوكيز (Cookies String):</label>
+        <textarea id="cookies" rows="4" placeholder="c_user=...; xs=...; datr=... (للفيسبوك) أو sessionid=... (للإنستا)" spellcheck="false"></textarea>
+    </div>
+
+    <div class="input-group">
+        <label for="targetId">معرف الحساب / البريد الإلكتروني:</label>
+        <input type="text" id="targetId" placeholder="أدخل معرف الحساب (Ad Account ID) أو البريد الإلكتروني">
+    </div>
+
+    <div class="input-group">
+        <label for="actionType">نوع العملية:</label>
+        <select id="actionType">
+            <option value="unlock">فك قفل الحساب (Unlock Account)</option>
+            <option value="bypass_2fa">تجاوز التحقق الثنائي (Bypass 2FA)</option>
+            <option value="fix_payments">إصلاح مشاكل الدفع (Fix Payments)</option>
+            <option value="remove_limit">إزالة قيود النشر (Remove Limits)</option>
+            <option value="ban_lifter">رفع الحظر المؤقت (Ban Lifter)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="cardData">بيانات البطاقة (اختياري - لتفعيل الدفع):</label>
+        <select id="cardData">
+            <option value="auto">كشف تلقائي (Auto-Scan)</option>
+            <option value="visa">Visa (تجاوز التحقق)</option>
+            <option value="mastercard">MasterCard (تجاوز التحقق)</option>
+            <option value="prepaid">Prepaid (تحويل الحالة)</option>
+        </select>
+    </div>
+
+    <button class="action-btn" id="executeBtn" onclick="startOperation()">
